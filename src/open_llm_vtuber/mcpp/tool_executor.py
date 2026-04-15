@@ -345,11 +345,34 @@ class ToolExecutor:
             is_error = True
         else:
             try:
-                result_dict = await self._mcp_client.call_tool(
-                    server_name=tool_info.related_server,
-                    tool_name=tool_name,
-                    tool_args=tool_input,
-                )
+                # Debug logs: tool and server registry state before calling
+                try:
+                    available_tools = list(self._tool_manager.tools.keys()) if self._tool_manager else []
+                except Exception:
+                    available_tools = []
+
+                try:
+                    registry_servers = list(self._mcp_client.server_registery.servers.keys()) if getattr(self._mcp_client, 'server_registery', None) else []
+                except Exception:
+                    registry_servers = []
+
+                logger.debug(f"Preparing to call MCP tool: {tool_name}; related_server={tool_info.related_server}; tool_input={tool_input}")
+                logger.debug(f"ToolManager contains {len(available_tools)} tools: {available_tools}")
+                logger.debug(f"ServerRegistry contains servers: {registry_servers}")
+
+                # Validate related server exists in registry
+                if getattr(self._mcp_client, 'server_registery', None) and tool_info.related_server not in self._mcp_client.server_registery.servers:
+                    err_msg = f"Related server '{tool_info.related_server}' for tool '{tool_name}' not found in ServerRegistry."
+                    logger.error(err_msg)
+                    is_error = True
+                    text_content = err_msg
+                    content_items = [{"type": "error", "text": text_content}]
+                else:
+                    result_dict = await self._mcp_client.call_tool(
+                        server_name=tool_info.related_server,
+                        tool_name=tool_name,
+                        tool_args=tool_input,
+                    )
 
                 metadata = result_dict.get("metadata", {})
                 content_items = result_dict.get("content_items", [])
