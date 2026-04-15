@@ -16,19 +16,29 @@
         }
       },
       "audio-player": {
-        "command": "D:\\Projects\\Open-LLM-VTuber-ATRI\\.venv\\Scripts\\python.exe", 
+        "command": "C:/Users/azusa/AppData/Local/Programs/Python/Python310/python.exe", 
         "args": [
-          "D:\\Projects\\Open-LLM-VTuber-ATRI\\mcp_tools\\audio-player-mcp\\src\\audio_player_mcp\\player.py"
+          "D:/atri-helper/Open-LLM-VTuber-ATRI/mcp_tools/audio-player-mcp/src/audio_player_mcp/player.py"
         ],
         "env": {
-          "AUDIO_PLAYER_DIR": "D:\\Projects\\Open-LLM-VTuber-ATRI\\atri_musics"
+          "AUDIO_PLAYER_DIR": "C:/users/azusa/Music"
         }
       },
       "sing-server": {
-        "command": "D:\\Projects\\Open-LLM-VTuber-ATRI\\.venv\\Scripts\\python.exe", 
+        "command": "C:/Users/azusa/AppData/Local/Programs/Python/Python310/python.exe", 
         "args": [
-          "D:\\Projects\\Open-LLM-VTuber-ATRI\\mcp_tools\\sing-mcp\\src\\player.py"
+          "D:/atri-helper/Open-LLM-VTuber-ATRI/mcp_tools/sing-mcp/src/player.py"
         ]
+      }
+      ,
+      "windows-file": {
+        "command": "C:/Users/azusa/AppData/Local/Programs/Python/Python310/python.exe",
+        "args": [
+          "D:/atri-helper/Open-LLM-VTuber-ATRI/mcp_tools/windows-file-mcp/src/windows_file_mcp/file_manager.py"
+        ],
+        "env": {
+          "WINDOWS_FILE_MCP_ROOTS": "D:/atri-helper/Open-LLM-VTuber-ATRI;C:/Users/azusa/Documents"
+        }
       }
     }
 }

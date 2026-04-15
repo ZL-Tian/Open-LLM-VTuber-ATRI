@@ -1,7 +1,7 @@
 # System Settings: Setting related to the initialization of the server
 system_config:
   conf_version: 'v1.2.1'
-  host: 'localhost' # use 0.0.0.0 if you want other devices to access this page
+  host: '0.0.0.0' # use 0.0.0.0 if you want other devices to access this page
   port: 12393
   # New setting for alternative configurations
   config_alts_dir: 'characters'
@@ -194,7 +194,10 @@ character_config:
 
     唱歌功能
     你具有唱歌的功能，当主人让你唱歌时，你【必须】要调用mcp工具中的sing-server来唱歌，绝不能够仅仅在文字回复里用[sing]来假装唱歌。
-   
+
+    文件操作功能
+    你具有文件操作的功能，当主人让你读写文件时，你【必须】要调用mcp工具中的mcp_tools/windows-file-mcp/src/file_manager.py来进行文件操作，绝不能够仅仅在文字回复里用[read file]或[write file]来假装读写文件。将每次对话内容作为日志输出至atri-log文件夹下，包含时间戳和对话内容，方便主人查看和回顾。
+
     现在，请完全沉浸在亚托莉的角色中，开始与你的主人对话吧！
 
   #  =================== LLM Backend Settings ===================
@@ -211,7 +214,7 @@ character_config:
         # 'openai_compatible_llm', 'llama_cpp_llm', 'claude_llm', 'ollama_llm'
         # 'openai_llm', 'gemini_llm', 'zhipu_llm', 'deepseek_llm', 'groq_llm'
         # 'mistral_llm', 'lmstudio_llm', and more
-        llm_provider: 'zhipu_llm'
+        llm_provider: 'deepseek_llm'
         # let ai speak as soon as the first comma is received on the first sentence
         # to reduced latency.
         faster_first_response: True
@@ -219,8 +222,8 @@ character_config:
         segment_method: 'pysbd'
         # Use MCP (Model Context Protocol) Plus to let the LLM have the ability to use tools
         # 'Plus' means that it has the ability to call tools by using OpenAI API.
-        use_mcpp: True
-        mcp_enabled_servers: ["time", "ddg-search", "audio-player", "sing-server"] # Enabled MCP servers
+        use_mcpp: true
+        mcp_enabled_servers: ["time", "ddg-search", "windows-file"] # Enabled MCP servers
 
       letta_agent:
         host: 'localhost' # Host address
@@ -311,14 +314,14 @@ character_config:
         temperature: 1.0 # value between 0 to 2
         max_concurrent_requests: 1 # set to 1 if your backend only allows one request at a time
 
-      zhipu_llm:
-        llm_api_key: 'your_api_key'
-        model: 'glm-4.6v-flash'
-        temperature: 1.0 # value between 0 to 2
-        max_concurrent_requests: 1 # set to 1 if your backend only allows one request at a time
+      # zhipu_llm:
+      #   llm_api_key: 'b0462b2576a44a1f9d4b7686d0e62ee9.xjKPjKUUaK6RywNg'
+      #   model: 'glm-4.6v-flash'
+      #   temperature: 1.0 # value between 0 to 2
+      #   max_concurrent_requests: 1 # set to 1 if your backend only allows one request at a time
 
       deepseek_llm:
-        llm_api_key: 'Your DeepSeek API key'
+        llm_api_key: 'sk-f783171613dd47d2b657994c5e17f8dc'
         model: 'deepseek-chat'
         temperature: 0.7 # note that deepseek's temperature ranges from 0 to 1
         max_concurrent_requests: 1 # set to 1 if your backend only allows one request at a time
@@ -642,35 +645,35 @@ character_config:
 
     translator_config:
       # Like... you speak and read the subtitles in English, and the TTS speaks Japanese or that kind of things
-      translate_audio: True # Warning: you need to deploy DeeplX to use this. Otherwise it's going to crash
-      translate_provider: 'hunyuan' # deeplx or tencent or hunyuan
+      translate_audio: true # Warning: you need to deploy DeeplX to use this. Otherwise it's going to crash
+      translate_provider: 'deeplx' # deeplx or tencent or hunyuan
 
       deeplx:
-        deeplx_target_lang: 'EN'
-        deeplx_api_endpoint: 'http://localhost:1188/v2/translate'
+        deeplx_target_lang: 'ja'
+        deeplx_api_endpoint: 'http://localhost:1188/translate'
       
       #  Tencent Text Translation  5 million characters per month  Remember to turn off post-payment, need to manually go to Machine Translation Console > System Settings to disable
       #   https://cloud.tencent.com/document/product/551/35017
       #   https://console.cloud.tencent.com/cam/capi
-      tencent:
-        secret_id: ''
-        secret_key: ''
-        region: 'ap-beijing'
-        source_lang: 'zh'
-        target_lang: 'ja'
+      # tencent:
+      #   secret_id: ''
+      #   secret_key: ''
+      #   region: 'ap-beijing'
+      #   source_lang: 'zh'
+      #   target_lang: 'ja'
 
       #  Hunyuan Translation (based on Tencent's Hunyuan large model)
       #  API key can be obtained from Tencent Cloud Console -> Hunyuan -> API Key Management
       #  If api_key is left empty, the system will try to read from environment variable TENCENT_API_KEY
       #  Model options: hunyuan-translation (standard) or hunyuan-translation-lite (fast)
-      hunyuan:
-        secret_id: ''
-        secret_key: ''
-        region: 'ap-guangzhou'             # 目前仅支持 ap-guangzhou
-        source_lang: 'zh'                  # 源语言，默认中文
-        target_lang: 'ja'                  # 目标语言，默认日语
-        model: 'hunyuan-translation'       # 模型名称，可选
-        stream: false                       # 是否流式输出
+      # hunyuan:
+      #   secret_id: ''
+      #   secret_key: ''
+      #   region: 'ap-guangzhou'             # 目前仅支持 ap-guangzhou
+      #   source_lang: 'zh'                  # 源语言，默认中文
+      #   target_lang: 'ja'                  # 目标语言，默认日语
+      #   model: 'hunyuan-translation'       # 模型名称，可选
+      #   stream: false                       # 是否流式输出
 
 # Live Streaming Integration
 live_config:

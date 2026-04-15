@@ -30,7 +30,7 @@ mcp = FastMCP("sing-server")
 
 # ===== 硬编码你的歌曲文件路径 =====
 # 请将下面的路径修改为你自己的歌曲文件绝对路径
-SONG_FILE_PATH = r"D:\Projects\Open-LLM-VTuber-ATRI\atri_musics\Dear Moments.mp3"  # 使用原始字符串，避免转义问题
+SONG_FILE_PATH = r"D:\atri-helper\Open-LLM-VTuber-ATRI\atri_musics\Dear Moments.mp3"  # 使用原始字符串，避免转义问题
 # ================================
 
 # 检查文件是否存在（启动时警告，但服务器继续运行）
